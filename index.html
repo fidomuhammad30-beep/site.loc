@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProCoder - Dasturlash Maktabi</title>
+    <style>
+        /* 1. Asosiy sozlamalar va ranglar */
+        :root {
+            --bg-color: #0f172a;      /* To'q ko'k/qora fon */
+            --text-color: #f8fafc;    /* Oqish matn */
+            --primary: #3b82f6;       /* Yorqin ko'k (tugmalar uchun) */
+            --accent: #10b981;        /* Yashil (urg'u berish uchun) */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        /* 2. Yuqori menyu (Navbar) */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--text-color);
+            text-decoration: none;
+        }
+
+        .logo span { color: var(--primary); }
+
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            margin-left: 30px;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover { color: var(--accent); }
+
+        /* 3. Asosiy qism (Hero Section) */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+            background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            max-width: 900px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            max-width: 600px;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        /* Tugmalar dizayni */
+        .btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.6);
+        }
+
+        /* 4. Animatsiyalar */
+        /* Pastdan yuqoriga sekin chiqib kelish */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUpAnim 1s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+        }
+
+        @keyframes fadeUpAnim {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Muallaq turuvchi kod bloki animatsiyasi */
+        .floating-code {
+            margin-top: 60px;
+            background: #0b1120;
+            padding: 20px 30px;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent);
+            font-family: 'Courier New', Courier, monospace;
+            color: #a7f3d0;
+            text-align: left;
+            animation: float 4s ease-in-out infinite;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Yozuv mashinkasi (Typewriter) kursori */
+        .cursor {
+            display: inline-block;
+            width: 4px;
+            background-color: var(--accent);
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">Pro<span>Coder</span></a>
+        <div class="nav-links">
+            <a href="cours.html">Kurslar</a>
+            <a href="aloqa.html">Aloqa</a>
+            <a href="about.html">Biz haqimizda</a>
+            <a href="#" class="btn btn-primary" style="padding: 10px 25px; margin-left: 30px;">Kirish</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1 class="fade-up" style="animation-delay: 0.2s;">
+            <span id="typewriter"></span><span class="cursor">&nbsp;</span>
+        </h1>
+        
+        <p class="fade-up" style="animation-delay: 1.5s;">
+            Zamonaviy kasblarni biz bilan o'rganing. Web dasturlash, Python va murakkab tizimli tillarni amaliy loyihalar orqali noldan o'zlashtiring.
+        </p>
+        
+        <div class="fade-up" style="animation-delay: 1.8s;">
+            <a href="#" class="btn btn-primary">O'qishni boshlash</a>
+        </div>
+
+        <div class="floating-code fade-up" style="animation-delay: 2.2s;">
+            <span style="color: #f472b6;">const</span> future <span style="color: #60a5fa;">=</span> <span style="color: #fcd34d;">new</span> <span style="color: #a7f3d0;">Developer</span>();<br>
+            future.<span style="color: #60a5fa;">learn</span>(<span style="color: #fdba74;">"Hard Work"</span>);<br>
+            <span style="color: #94a3b8;">// Natija kafolatlangan</span>
+        </div>
+    </section>
+
+    <script>
+        // Yozuv mashinkasi (Typewriter) effekti uchun JS kod
+        const text = "Kelajagingizni kodlar orqali yarating";
+        const textElement = document.getElementById("typewriter");
+        let i = 0;
+
+        function typeWriter() {
+            if (i < text.length) {
+                textElement.innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 80); // Yozilish tezligi (millisekund)
+            }
+        }
+
+        // Sayt yuklanganda yozishni boshlash
+        window.onload = () => {
+            setTimeout(typeWriter, 500); // 0.5 soniya kutib, keyin yozishni boshlaydi
+        };
+    </script>
+
+</body>
+</html>

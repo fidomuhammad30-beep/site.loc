@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProCoder - Kurslarimiz</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --primary: #3b82f6;
+            --accent: #10b981;
+            --card-bg: #1e293b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding-top: 80px; /* Navbar uchun joy */
+        }
+
+        /* Navigatsiya */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0; width: 100%; z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo { font-size: 26px; font-weight: 800; color: #fff; text-decoration: none; }
+        .logo span { color: var(--primary); }
+        .nav-links a { color: #cbd5e1; text-decoration: none; margin-left: 25px; font-weight: 500; }
+
+        /* Sarlavha */
+        .section-header {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .section-header h1 { font-size: 3rem; margin-bottom: 15px; }
+        .section-header p { color: #94a3b8; font-size: 1.1rem; }
+
+        /* Kurslar Grid */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            padding: 0 8% 80px;
+        }
+
+        .course-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .course-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .course-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--accent);
+            color: #000;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .course-img {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #1e293b, #334155);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .course-content { padding: 25px; }
+        .course-content h3 { font-size: 1.5rem; margin-bottom: 10px; }
+        .course-content p { color: #94a3b8; font-size: 0.95rem; margin-bottom: 20px; height: 60px; overflow: hidden; }
+
+        .course-info {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 15px;
+            margin-bottom: 20px;
+        }
+
+        .info-item span { display: block; font-size: 0.8rem; color: #64748b; }
+        .info-item b { color: var(--text-color); }
+
+        .btn-enroll {
+            display: block;
+            text-align: center;
+            padding: 12px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-enroll:hover { background: #2563eb; letter-spacing: 1px; }
+
+        /* Kurslarni filter qilish tugmalari */
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        .filter-btn {
+            padding: 10px 25px;
+            border: 1px solid var(--primary);
+            background: transparent;
+            color: var(--text-color);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">Pro<span>Coder</span></a>
+        <div class="nav-links">
+            <a href="index.html">Bosh sahifa</a>
+            <a href="cours.html">Kurslar</a>
+            <a href="about.html">Biz haqimizda</a>
+            <a href="aloqa.html">Aloqa</a>
+        </div>
+    </nav>
+
+    <header class="section-header">
+        <h1>Barcha <span>Kurslarimiz</span></h1>
+        <p>O'zingizga ma'qul yo'nalishni tanlang va professionalga aylaning</p>
+    </header>
+
+    <div class="filter-buttons">
+        <button class="filter-btn active">Barchasi</button>
+        <button class="filter-btn">Frontend</button>
+        <button class="filter-btn">Backend</button>
+        <button class="filter-btn">Mobil</button>
+    </div>
+
+    <section class="courses-grid">
+        <div class="course-card">
+            <div class="course-badge">Haftasiga 3 kun</div>
+            <div class="course-img">🌐</div>
+            <div class="course-content">
+                <h3>Frontend Bootcamp</h3>
+                <p>HTML, CSS, JS va React yordamida zamonaviy veb-saytlar yaratishni o'rganing.</p>
+                <div class="course-info">
+                    <div class="info-item"><span>Davomiyligi</span><b>6 oy</b></div>
+                    <div class="info-item"><span>Narxi</span><b>800,000 so'm</b></div>
+                </div>
+                <a href="#" class="btn-enroll">Kursga yozilish</a>
+            </div>
+        </div>
+
+        <div class="course-card">
+            <div class="course-badge">Yangi</div>
+            <div class="course-img">🐍</div>
+            <div class="course-content">
+                <h3>Python Backend</h3>
+                <p>Django framework orqali murakkab tizimlar va API'lar yaratish kursi.</p>
+                <div class="course-info">
+                    <div class="info-item"><span>Davomiyligi</span><b>7 oy</b></div>
+                    <div class="info-item"><span>Narxi</span><b>900,000 so'm</b></div>
+                </div>
+                <a href="#" class="btn-enroll">Kursga yozilish</a>
+            </div>
+        </div>
+
+        <div class="course-card">
+            <div class="course-badge">Trend</div>
+            <div class="course-img">📱</div>
+            <div class="course-content">
+                <h3>Flutter Mobile</h3>
+                <p>Bir vaqtning o'zida iOS va Android uchun mobil ilovalar yaratishni o'rganing.</p>
+                <div class="course-info">
+                    <div class="info-item"><span>Davomiyligi</span><b>5 oy</b></div>
+                    <div class="info-item"><span>Narxi</span><b>1,000,000 so'm</b></div>
+                </div>
+                <a href="#" class="btn-enroll">Kursga yozilish</a>
+            </div>
+        </div>
+
+        <div class="course-card">
+            <div class="course-badge">Murakkab</div>
+            <div class="course-img">⚙️</div>
+            <div class="course-content">
+                <h3>C++ Tizimli Dasturlash</h3>
+                <p>Kompyuter arxitekturasi va past darajadagi dasturlashni o'rganishni xohlovchilar uchun.</p>
+                <div class="course-info">
+                    <div class="info-item"><span>Davomiyligi</span><b>8 oy</b></div>
+                    <div class="info-item"><span>Narxi</span><b>850,000 so'm</b></div>
+                </div>
+                <a href="#" class="btn-enroll">Kursga yozilish</a>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
